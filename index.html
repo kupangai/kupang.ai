@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kupangai — AI-Powered Bookmark Organizer</title>
+  <meta name="description" content="A cross-browser extension that uses AI to organize, clean up, and maintain your bookmarks. Works with OpenAI, Anthropic, Gemini, Ollama, and more.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📑</text></svg>">
+
+  <meta property="og:title" content="Kupangai — AI-Powered Bookmark Organizer">
+  <meta property="og:description" content="A cross-browser extension that uses AI to organize, clean up, and maintain your bookmarks.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kupang.ai">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --indigo-50: #eef2ff;
+      --indigo-100: #e0e7ff;
+      --indigo-200: #c7d2fe;
+      --indigo-400: #818cf8;
+      --indigo-500: #6366f1;
+      --indigo-600: #4f46e5;
+      --indigo-700: #4338ca;
+      --violet-500: #8b5cf6;
+      --emerald-500: #10b981;
+      --amber-500: #f59e0b;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      --gray-950: #030712;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: var(--gray-800);
+      background: #fff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+      z-index: 50;
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--gray-900);
+      text-decoration: none;
+    }
+    .nav-brand svg { width: 28px; height: 28px; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--indigo-600); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.25rem;
+      background: var(--indigo-600);
+      color: #fff !important;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background 0.15s;
+    }
+    .nav-cta:hover { background: var(--indigo-700); }
+    .nav-cta svg { width: 16px; height: 16px; }
+
+    /* ---- HERO ---- */
+    .hero {
+      padding: 10rem 1.5rem 6rem;
+      text-align: center;
+      background: linear-gradient(180deg, var(--indigo-50) 0%, #fff 100%);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.75rem;
+      background: var(--indigo-100);
+      color: var(--indigo-700);
+      border-radius: 9999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--gray-900);
+      max-width: 720px;
+      margin: 0 auto 1.5rem;
+    }
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, var(--indigo-600), var(--violet-500));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--gray-500);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 2rem;
+      background: var(--indigo-600);
+      color: #fff;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s;
+      box-shadow: 0 1px 3px rgba(79,70,229,0.3);
+    }
+    .btn-primary:hover { background: var(--indigo-700); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 2rem;
+      background: #fff;
+      color: var(--gray-700);
+      border: 1px solid var(--gray-300);
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .btn-secondary:hover { border-color: var(--gray-400); transform: translateY(-1px); }
+    .btn-secondary svg, .btn-primary svg { width: 20px; height: 20px; }
+
+    .hero-etymology {
+      margin-top: 3rem;
+      font-size: 0.875rem;
+      color: var(--gray-400);
+      font-style: italic;
+    }
+
+    /* ---- BROWSER LOGOS ---- */
+    .browsers {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 3rem 1.5rem;
+      flex-wrap: wrap;
+    }
+    .browsers span {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .browser-icons {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .browser-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.375rem;
+      color: var(--gray-500);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .browser-icon svg { width: 32px; height: 32px; opacity: 0.7; }
+
+    /* ---- FEATURES ---- */
+    .features {
+      padding: 5rem 1.5rem;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .features-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .features-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 0.75rem;
+    }
+    .features-header p {
+      font-size: 1.125rem;
+      color: var(--gray-500);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .feature-card {
+      padding: 2rem;
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover {
+      border-color: var(--indigo-200);
+      box-shadow: 0 4px 24px rgba(79,70,229,0.08);
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .feature-icon svg { width: 24px; height: 24px; }
+    .feature-icon.indigo { background: var(--indigo-100); color: var(--indigo-600); }
+    .feature-icon.violet { background: #ede9fe; color: var(--violet-500); }
+    .feature-icon.emerald { background: #d1fae5; color: var(--emerald-500); }
+    .feature-icon.amber { background: #fef3c7; color: var(--amber-500); }
+    .feature-card h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 0.5rem;
+    }
+    .feature-card p {
+      font-size: 0.9375rem;
+      color: var(--gray-500);
+      line-height: 1.6;
+    }
+
+    /* ---- PROVIDERS ---- */
+    .providers {
+      padding: 5rem 1.5rem;
+      background: var(--gray-50);
+    }
+    .providers-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .providers-inner h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 0.75rem;
+    }
+    .providers-inner > p {
+      font-size: 1.125rem;
+      color: var(--gray-500);
+      max-width: 520px;
+      margin: 0 auto 3rem;
+    }
+    .provider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .provider-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem 1.5rem;
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--gray-700);
+    }
+
+    /* ---- PRIVACY ---- */
+    .privacy {
+      padding: 5rem 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .privacy-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: #d1fae5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    .privacy-icon svg { width: 32px; height: 32px; color: var(--emerald-500); }
+    .privacy h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 0.75rem;
+    }
+    .privacy p {
+      font-size: 1.125rem;
+      color: var(--gray-500);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .privacy-points {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .privacy-point {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+    .privacy-point svg { width: 20px; height: 20px; color: var(--emerald-500); }
+
+    /* ---- OPEN SOURCE ---- */
+    .opensource {
+      padding: 5rem 1.5rem;
+      background: var(--gray-50);
+    }
+    .opensource-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .opensource-inner h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 0.75rem;
+    }
+    .opensource-inner p {
+      font-size: 1.125rem;
+      color: var(--gray-500);
+      margin-bottom: 2rem;
+    }
+    .opensource-inner .btn-secondary { font-size: 0.9375rem; }
+
+    /* ---- CTA ---- */
+    .cta {
+      padding: 6rem 1.5rem;
+      text-align: center;
+      background: linear-gradient(180deg, #fff 0%, var(--indigo-50) 100%);
+    }
+    .cta h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 1rem;
+    }
+    .cta p {
+      font-size: 1.125rem;
+      color: var(--gray-500);
+      max-width: 440px;
+      margin: 0 auto 2rem;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      padding: 3rem 1.5rem;
+      border-top: 1px solid var(--gray-200);
+      text-align: center;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      font-size: 1rem;
+    }
+    .footer-brand svg { width: 20px; height: 20px; }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-links a {
+      font-size: 0.875rem;
+      color: var(--gray-500);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--indigo-600); }
+    .footer-copy {
+      font-size: 0.8125rem;
+      color: var(--gray-400);
+    }
+
+    /* ---- MOBILE ---- */
+    @media (max-width: 640px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding: 8rem 1.5rem 4rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .provider-grid { grid-template-columns: 1fr 1fr; }
+      .privacy-points { flex-direction: column; align-items: center; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+
+    /* ---- DARK MODE ---- */
+    @media (prefers-color-scheme: dark) {
+      body { background: var(--gray-950); color: var(--gray-200); }
+      nav { background: rgba(3,7,18,0.85); border-bottom-color: var(--gray-800); }
+      .nav-brand { color: #fff; }
+      .nav-links a { color: var(--gray-400); }
+      .nav-links a:hover { color: var(--indigo-400); }
+      .hero { background: linear-gradient(180deg, var(--gray-900) 0%, var(--gray-950) 100%); }
+      .hero-badge { background: rgba(99,102,241,0.15); color: var(--indigo-400); }
+      .hero h1 { color: #fff; }
+      .hero h1 .gradient {
+        background: linear-gradient(135deg, var(--indigo-400), var(--violet-500));
+        -webkit-background-clip: text; background-clip: text;
+      }
+      .hero p { color: var(--gray-400); }
+      .btn-primary { box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+      .btn-secondary { background: var(--gray-900); color: var(--gray-200); border-color: var(--gray-700); }
+      .btn-secondary:hover { border-color: var(--gray-500); }
+      .hero-etymology { color: var(--gray-500); }
+      .browsers span { color: var(--gray-500); }
+      .browser-icon { color: var(--gray-400); }
+      .features-header h2, .feature-card h3 { color: #fff; }
+      .features-header p, .feature-card p { color: var(--gray-400); }
+      .feature-card { border-color: var(--gray-800); background: var(--gray-900); }
+      .feature-card:hover { border-color: rgba(99,102,241,0.3); box-shadow: 0 4px 24px rgba(0,0,0,0.2); }
+      .feature-icon.indigo { background: rgba(99,102,241,0.15); }
+      .feature-icon.violet { background: rgba(139,92,246,0.15); }
+      .feature-icon.emerald { background: rgba(16,185,129,0.15); }
+      .feature-icon.amber { background: rgba(245,158,11,0.15); }
+      .providers { background: var(--gray-900); }
+      .providers-inner h2 { color: #fff; }
+      .providers-inner > p { color: var(--gray-400); }
+      .provider-pill { background: var(--gray-800); border-color: var(--gray-700); color: var(--gray-200); }
+      .privacy h2 { color: #fff; }
+      .privacy p { color: var(--gray-400); }
+      .privacy-point { color: var(--gray-200); }
+      .privacy-icon { background: rgba(16,185,129,0.15); }
+      .opensource { background: var(--gray-900); }
+      .opensource-inner h2 { color: #fff; }
+      .opensource-inner p { color: var(--gray-400); }
+      .cta { background: linear-gradient(180deg, var(--gray-950) 0%, var(--gray-900) 100%); }
+      .cta h2 { color: #fff; }
+      .cta p { color: var(--gray-400); }
+      footer { border-top-color: var(--gray-800); }
+      .footer-brand { color: #fff; }
+      .footer-links a { color: var(--gray-400); }
+      .footer-copy { color: var(--gray-500); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="nav-brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          <path d="m9 10 2 2 4-4" stroke="currentColor" opacity="0.6"/>
+        </svg>
+        Kupangai
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#providers">Providers</a>
+        <a href="https://github.com/kupangai/kupangai" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/kupangai/kupangai/releases" target="_blank" rel="noopener" class="nav-cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Install
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">Open Source</div>
+    <h1>Your bookmarks, <span class="gradient">organized by AI</span></h1>
+    <p>A cross-browser extension that uses AI to categorize, clean up, and maintain your native browser bookmarks. Bring your own model.</p>
+    <div class="hero-actions">
+      <a href="https://github.com/kupangai/kupangai/releases" target="_blank" rel="noopener" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Extension
+      </a>
+      <a href="https://github.com/kupangai/kupangai" target="_blank" rel="noopener" class="btn-secondary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        View Source
+      </a>
+    </div>
+    <p class="hero-etymology">From Swahili <em>kupanga</em> — to organize, classify, put in order</p>
+  </section>
+
+  <!-- BROWSER SUPPORT -->
+  <section class="browsers">
+    <span>Works with</span>
+    <div class="browser-icons">
+      <div class="browser-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001-3.952 6.848c.2.012.399.025.6.025 6.627 0 12-5.373 12-12 0-1.006-.126-1.983-.361-2.916H15.47zM12 8.009a3.991 3.991 0 1 0 0 7.982 3.991 3.991 0 0 0 0-7.982z"/></svg>
+        Chrome
+      </div>
+      <div class="browser-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12c0 6.627-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0s12 5.373 12 12zm-6.906-3.977A4.666 4.666 0 0 0 12.6 5.25H6.462a.273.273 0 0 0-.23.423l2.788 4.418c-.49.726-.793 1.603-.793 2.546a4.667 4.667 0 0 0 2.213 3.97l3.065 4.863a.273.273 0 0 0 .477-.034A9.75 9.75 0 0 0 12 2.25a9.72 9.72 0 0 0-8.287 4.627l3.065 4.863A4.653 4.653 0 0 0 12 16.637a4.653 4.653 0 0 0 5.094-3.777h-6.13l-3.065-4.863A9.72 9.72 0 0 0 2.25 12c0 3.698 2.063 6.916 5.098 8.566l3.065-4.863A4.653 4.653 0 0 0 12 16.637c2.584 0 4.68-2.096 4.68-4.681a4.666 4.666 0 0 0-1.68-3.583l3.064-4.863A9.72 9.72 0 0 0 21.75 12c0-5.385-4.365-9.75-9.75-9.75a9.72 9.72 0 0 0-5.587 1.763z"/></svg>
+        Edge
+      </div>
+      <div class="browser-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.01 4.744a7.07 7.07 0 0 1 2.56 3.705H15.75c-.244-1.263-.645-2.422-1.18-3.37a7.07 7.07 0 0 1 2.44-.335zM12 2.4c.98 0 2.07 1.273 2.78 3.199H9.22C9.93 3.673 11.02 2.4 12 2.4zm-5.01 2.344a7.07 7.07 0 0 1 2.44.335c-.535.948-.936 2.107-1.18 3.37H4.43a7.07 7.07 0 0 1 2.56-3.705zM4.03 10.05h4.19c-.06.636-.09 1.293-.09 1.95s.03 1.314.09 1.95H4.03a7.1 7.1 0 0 1 0-3.9zm.4 5.5h3.82c.244 1.263.645 2.422 1.18 3.37a7.07 7.07 0 0 1-2.44-.335A7.07 7.07 0 0 1 4.43 15.55zM12 21.6c-.98 0-2.07-1.273-2.78-3.199h5.56c-.71 1.926-1.8 3.199-2.78 3.199zm3.33-4.8H8.67a14.5 14.5 0 0 1-.45-4.8c0-1.65.16-3.26.45-4.8h6.66c.29 1.54.45 3.15.45 4.8s-.16 3.26-.45 4.8zm.24 1.6c.535-.948.936-2.107 1.18-3.37h3.82a7.07 7.07 0 0 1-2.56 3.705 7.07 7.07 0 0 1-2.44-.335zm.21-5.4c.06-.636.09-1.293.09-1.95s-.03-1.314-.09-1.95h4.19a7.1 7.1 0 0 1 0 3.9z"/></svg>
+        Firefox
+      </div>
+      <div class="browser-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2a10 10 0 0 1 9.95 9H14V3.05A10 10 0 0 0 12 2zm0 20a10 10 0 1 1 0-20v9h10a10 10 0 0 1-10 11z"/></svg>
+        Vivaldi
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="features-header">
+      <h2>Everything your bookmarks need</h2>
+      <p>Smart organization, health monitoring, and cleanup — all powered by your choice of AI model.</p>
+    </div>
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon indigo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="m9 13 2 2 4-4"/></svg>
+        </div>
+        <h3>AI-Powered Organization</h3>
+        <p>Categorizes bookmarks into folders using your AI model. Preview every suggested move before applying.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon violet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+        </div>
+        <h3>Auto-Organize</h3>
+        <p>New bookmarks are automatically categorized as you add them. Undo with one click if the AI gets it wrong.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon emerald">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3>Broken Link Detection</h3>
+        <p>Finds dead links, timeouts, and redirects. Offers Wayback Machine archived versions for broken URLs.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/><path d="M17 12h.01"/><path d="M7 12h.01"/></svg>
+        </div>
+        <h3>Duplicate Detection</h3>
+        <p>Finds exact duplicates, near-duplicates with different tracking params, and title-based matches.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon violet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        </div>
+        <h3>AI Tags &amp; Notes</h3>
+        <p>Auto-generate relevant tags and AI-written descriptions for every bookmark. Fully editable.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon indigo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3>Quick Search &amp; Export</h3>
+        <p>Instant search overlay across all bookmarks. Export health and duplicate reports as CSV or JSON.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROVIDERS -->
+  <section class="providers" id="providers">
+    <div class="providers-inner">
+      <h2>Bring your own model</h2>
+      <p>Works with any OpenAI-compatible endpoint, Anthropic, Google Gemini, or local inference servers. Your keys, your data.</p>
+      <div class="provider-grid">
+        <div class="provider-pill">OpenAI</div>
+        <div class="provider-pill">Anthropic</div>
+        <div class="provider-pill">Google Gemini</div>
+        <div class="provider-pill">Ollama</div>
+        <div class="provider-pill">LM Studio</div>
+        <div class="provider-pill">Groq</div>
+        <div class="provider-pill">OpenRouter</div>
+        <div class="provider-pill">vLLM</div>
+        <div class="provider-pill">LocalAI</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="privacy">
+    <div class="privacy-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <h2>Privacy-first</h2>
+    <p>All data stays in your browser. API keys are stored locally and never synced. No analytics, no telemetry, no cloud.</p>
+    <div class="privacy-points">
+      <div class="privacy-point">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        No account required
+      </div>
+      <div class="privacy-point">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        No data collection
+      </div>
+      <div class="privacy-point">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Works fully offline with local AI
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN SOURCE -->
+  <section class="opensource">
+    <div class="opensource-inner">
+      <h2>Open source, always</h2>
+      <p>Built in public under the AGPL-3.0 license. Read every line, contribute, or fork it.</p>
+      <a href="https://github.com/kupangai/kupangai" target="_blank" rel="noopener" class="btn-secondary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Stop drowning in bookmarks</h2>
+    <p>Install Kupangai and let AI do the organizing. Free and open source.</p>
+    <a href="https://github.com/kupangai/kupangai/releases" target="_blank" rel="noopener" class="btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Extension
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+        </svg>
+        Kupangai
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/kupangai/kupangai" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/kupangai/kupangai/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/kupangai/kupangai/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+      </div>
+      <div class="footer-copy">&copy; 2026 Kupangai. AGPL-3.0 License.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
