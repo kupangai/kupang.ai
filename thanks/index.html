@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank you — Kupangai</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📑</text></svg>">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --indigo-600: #4f46e5;
+      --indigo-700: #4338ca;
+      --emerald-500: #10b981;
+      --gray-50: #f9fafb;
+      --gray-200: #e5e7eb;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      --gray-950: #030712;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: var(--gray-800);
+      background: var(--gray-50);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      max-width: 480px;
+      margin: 2rem;
+      padding: 3rem;
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid var(--gray-200);
+      text-align: center;
+    }
+    .icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: #d1fae5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    .icon svg { width: 32px; height: 32px; color: var(--emerald-500); }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 0.75rem;
+    }
+    p {
+      font-size: 1rem;
+      color: var(--gray-500);
+      margin-bottom: 1.5rem;
+    }
+    .steps {
+      text-align: left;
+      background: var(--gray-50);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .steps p {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .steps ol {
+      padding-left: 1.25rem;
+      font-size: 0.875rem;
+      color: var(--gray-700);
+    }
+    .steps li { margin-bottom: 0.5rem; }
+    .steps li:last-child { margin-bottom: 0; }
+    .steps strong { color: var(--gray-900); }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--indigo-600);
+      color: #fff;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    a.btn:hover { background: var(--indigo-700); }
+    .footer {
+      margin-top: 1.5rem;
+      font-size: 0.8125rem;
+      color: var(--gray-400);
+    }
+    .footer a {
+      color: var(--indigo-600);
+      text-decoration: none;
+    }
+    .footer a:hover { text-decoration: underline; }
+
+    @media (prefers-color-scheme: dark) {
+      body { background: var(--gray-950); color: #e5e7eb; }
+      .card { background: var(--gray-900); border-color: #374151; }
+      h1 { color: #fff; }
+      p { color: var(--gray-400); }
+      .steps { background: var(--gray-800); }
+      .steps p { color: var(--gray-400); }
+      .steps ol, .steps li { color: #e5e7eb; }
+      .steps strong { color: #fff; }
+      .icon { background: rgba(16,185,129,0.15); }
+      .footer { color: var(--gray-500); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <h1>Thank you for supporting Kupangai!</h1>
+    <p>Your license key has been sent to your email. Here's how to activate it:</p>
+    <div class="steps">
+      <p>Get started</p>
+      <ol>
+        <li>Open the Kupangai extension and click the <strong>Settings</strong> (gear) icon</li>
+        <li>Scroll to the <strong>Kupangai Pro</strong> section</li>
+        <li>Paste your license key and click <strong>Activate</strong></li>
+      </ol>
+    </div>
+    <a href="https://github.com/kupangai/kupangai/releases" target="_blank" rel="noopener" class="btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Extension
+    </a>
+    <div class="footer">
+      <a href="https://kupang.ai">Back to kupang.ai</a>
+    </div>
+  </div>
+</body>
+</html>
