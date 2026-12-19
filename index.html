@@ -374,6 +374,128 @@
     }
     .privacy-point svg { width: 20px; height: 20px; color: var(--emerald-500); }
 
+    /* ---- PRICING ---- */
+    .pricing {
+      padding: 5rem 1.5rem;
+    }
+    .pricing-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .pricing-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .pricing-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 0.75rem;
+    }
+    .pricing-header p {
+      font-size: 1.125rem;
+      color: var(--gray-500);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .pricing-card {
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .pricing-card.pro {
+      border-color: var(--indigo-200);
+      background: linear-gradient(180deg, var(--indigo-50) 0%, #fff 100%);
+      box-shadow: 0 4px 24px rgba(79,70,229,0.1);
+    }
+    .pricing-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 0.25rem;
+    }
+    .pricing-card .price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 1.5rem;
+    }
+    .pricing-card .price span {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gray-500);
+    }
+    .pricing-card ul {
+      list-style: none;
+      flex: 1;
+      margin-bottom: 2rem;
+    }
+    .pricing-card li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.9375rem;
+      color: var(--gray-600);
+      padding: 0.375rem 0;
+    }
+    .pricing-card li svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .pricing-card li svg.check { color: var(--emerald-500); }
+    .pricing-card li svg.plus { color: var(--indigo-500); }
+    .btn-pricing-free {
+      display: block;
+      text-align: center;
+      padding: 0.75rem 1.5rem;
+      border: 1px solid var(--gray-300);
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--gray-700);
+      text-decoration: none;
+      transition: border-color 0.15s;
+    }
+    .btn-pricing-free:hover { border-color: var(--gray-400); }
+    .btn-pricing-pro {
+      display: block;
+      text-align: center;
+      padding: 0.75rem 1.5rem;
+      background: var(--indigo-600);
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.15s;
+      border: 1px solid transparent;
+    }
+    .btn-pricing-pro:hover { background: var(--indigo-700); }
+    .pro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.125rem 0.5rem;
+      background: linear-gradient(135deg, var(--indigo-500), var(--violet-500));
+      color: #fff;
+      border-radius: 9999px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      vertical-align: middle;
+      margin-left: 0.5rem;
+    }
+
     /* ---- OPEN SOURCE ---- */
     .opensource {
       padding: 5rem 1.5rem;
@@ -462,6 +584,7 @@
       .features-grid { grid-template-columns: 1fr; }
       .provider-grid { grid-template-columns: 1fr 1fr; }
       .privacy-points { flex-direction: column; align-items: center; }
+      .pricing-grid { grid-template-columns: 1fr; }
       .footer-inner { flex-direction: column; text-align: center; }
     }
 
@@ -502,6 +625,15 @@
       .privacy p { color: var(--gray-400); }
       .privacy-point { color: var(--gray-200); }
       .privacy-icon { background: rgba(16,185,129,0.15); }
+      .pricing-header h2 { color: #fff; }
+      .pricing-header p { color: var(--gray-400); }
+      .pricing-card { border-color: var(--gray-800); background: var(--gray-900); }
+      .pricing-card.pro { border-color: rgba(99,102,241,0.3); background: linear-gradient(180deg, rgba(99,102,241,0.08) 0%, var(--gray-900) 100%); box-shadow: 0 4px 24px rgba(0,0,0,0.2); }
+      .pricing-card h3, .pricing-card .price { color: #fff; }
+      .pricing-card .price span { color: var(--gray-400); }
+      .pricing-card li { color: var(--gray-400); }
+      .btn-pricing-free { background: var(--gray-800); color: var(--gray-200); border-color: var(--gray-700); }
+      .btn-pricing-free:hover { border-color: var(--gray-500); }
       .opensource { background: var(--gray-900); }
       .opensource-inner h2 { color: #fff; }
       .opensource-inner p { color: var(--gray-400); }
@@ -529,6 +661,7 @@
       </a>
       <div class="nav-links">
         <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
         <a href="#providers">Providers</a>
         <a href="https://github.com/kupangai/kupangai" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/kupangai/kupangai/releases" target="_blank" rel="noopener" class="nav-cta">
@@ -600,7 +733,7 @@
         <div class="feature-icon violet">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
         </div>
-        <h3>Auto-Organize</h3>
+        <h3>Auto-Organize<span class="pro-badge">Pro</span></h3>
         <p>New bookmarks are automatically categorized as you add them. Undo with one click if the AI gets it wrong.</p>
       </div>
 
@@ -624,7 +757,7 @@
         <div class="feature-icon violet">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
         </div>
-        <h3>AI Tags &amp; Notes</h3>
+        <h3>AI Tags &amp; Notes<span class="pro-badge">Pro</span></h3>
         <p>Auto-generate relevant tags and AI-written descriptions for every bookmark. Fully editable.</p>
       </div>
 
@@ -632,8 +765,8 @@
         <div class="feature-icon indigo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </div>
-        <h3>Quick Search &amp; Export</h3>
-        <p>Instant search overlay across all bookmarks. Export health and duplicate reports as CSV or JSON.</p>
+        <h3>Quick Search &amp; Export<span class="pro-badge">Pro</span></h3>
+        <p>Instant search overlay across all bookmarks (free). Export health and duplicate reports as CSV or JSON with Pro.</p>
       </div>
 
     </div>
@@ -654,6 +787,83 @@
         <div class="provider-pill">OpenRouter</div>
         <div class="provider-pill">vLLM</div>
         <div class="provider-pill">LocalAI</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="pricing-inner">
+      <div class="pricing-header">
+        <h2>Free to use. Pro to power up.</h2>
+        <p>Kupangai is fully functional for free. A small one-time license unlocks extra power features and helps sustain development.</p>
+      </div>
+      <div class="pricing-grid">
+
+        <div class="pricing-card">
+          <h3>Free</h3>
+          <div class="price">$0 <span>forever</span></div>
+          <ul>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Organize uncategorized bookmarks with AI
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              On-demand broken link detection
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Duplicate detection &amp; cleanup
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Instant bookmark search
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Undo &amp; action history
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Empty folder cleanup
+            </li>
+          </ul>
+          <a href="https://github.com/kupangai/kupangai/releases" target="_blank" rel="noopener" class="btn-pricing-free">Download Free</a>
+        </div>
+
+        <div class="pricing-card pro">
+          <h3>Pro</h3>
+          <div class="price">One-time purchase</div>
+          <ul>
+            <li>
+              <svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Everything in Free
+            </li>
+            <li>
+              <svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Re-organize all bookmarks
+            </li>
+            <li>
+              <svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Auto-organize new bookmarks
+            </li>
+            <li>
+              <svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              AI-generated tags &amp; notes
+            </li>
+            <li>
+              <svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Periodic background health checks
+            </li>
+            <li>
+              <svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              CSV &amp; JSON report exports
+            </li>
+          </ul>
+          <a href="https://buy.polar.sh/polar_cl_f5zGuURyxk09XW0WAJSlzakaBIFDzoTapLZGs1EVTml" target="_blank" rel="noopener" class="btn-pricing-pro">Get a License Key</a>
+        </div>
+
       </div>
     </div>
   </section>
@@ -685,7 +895,7 @@
   <section class="opensource">
     <div class="opensource-inner">
       <h2>Open source, always</h2>
-      <p>Built in public under the AGPL-3.0 license. Read every line, contribute, or fork it.</p>
+      <p>Built in public under the AGPL-3.0 license. Read every line, contribute, or fork it. Purchasing a Pro license is the best way to support ongoing development.</p>
       <a href="https://github.com/kupangai/kupangai" target="_blank" rel="noopener" class="btn-secondary">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
         View on GitHub
@@ -696,11 +906,16 @@
   <!-- CTA -->
   <section class="cta">
     <h2>Stop drowning in bookmarks</h2>
-    <p>Install Kupangai and let AI do the organizing. Free and open source.</p>
-    <a href="https://github.com/kupangai/kupangai/releases" target="_blank" rel="noopener" class="btn-primary">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Download Extension
-    </a>
+    <p>Install Kupangai for free and let AI do the organizing. Upgrade to Pro to unlock the full power.</p>
+    <div class="hero-actions">
+      <a href="https://github.com/kupangai/kupangai/releases" target="_blank" rel="noopener" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Free
+      </a>
+      <a href="https://buy.polar.sh/polar_cl_f5zGuURyxk09XW0WAJSlzakaBIFDzoTapLZGs1EVTml" target="_blank" rel="noopener" class="btn-secondary">
+        Get Pro License
+      </a>
+    </div>
   </section>
 
   <!-- FOOTER -->
