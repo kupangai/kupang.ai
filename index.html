@@ -577,11 +577,88 @@
       color: var(--gray-400);
     }
 
+    /* ---- SCREENSHOTS SLIDESHOW ---- */
+    .screens { padding: 4rem 1.5rem 3rem; max-width: 1120px; margin: 0 auto; text-align: center; }
+    .screens h2 { font-size: 2rem; font-weight: 800; color: var(--gray-900); letter-spacing: -0.02em; }
+    .screens-lead { color: var(--gray-500); margin: 0.5rem auto 2rem; max-width: 560px; }
+    .show { position: relative; display: flex; align-items: center; justify-content: center; }
+    .show-stage { position: relative; width: 100%; max-width: 900px; height: 690px; overflow: hidden; touch-action: pan-y; }
+    .slide {
+      position: absolute; top: 50%; left: 50%;
+      width: 300px; padding: 0; border: 0; background: none; cursor: pointer;
+      transform: translate(-50%, -50%) translateX(calc(var(--o) * 62%)) scale(calc(1 - min(var(--abs), 3) * 0.17));
+      opacity: calc(1 - var(--abs) * 0.4);
+      z-index: calc(10 - var(--abs));
+      transition: transform 0.5s cubic-bezier(.2,.8,.2,1), opacity 0.5s;
+      border-radius: 16px;
+    }
+    .slide[data-hidden="true"] { opacity: 0; pointer-events: none; visibility: hidden; }
+    .slide img {
+      display: block; width: 100%; height: auto; border-radius: 16px;
+      border: 1px solid var(--gray-200); box-shadow: 0 20px 48px rgba(17,24,39,0.18);
+      background: #fff;
+    }
+    .slide[data-active="true"] { cursor: zoom-in; }
+    .slide[data-active="false"] img { filter: saturate(0.85); box-shadow: 0 6px 16px rgba(17,24,39,0.12); }
+    .slide:focus-visible { outline: 3px solid var(--indigo-500); outline-offset: 4px; }
+    .show-arrow, .lb-arrow, .lb-close {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--gray-200); background: #fff; color: var(--gray-700);
+      font-size: 1.75rem; line-height: 1; cursor: pointer; z-index: 20;
+      display: grid; place-items: center; padding-bottom: 4px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1); transition: background 0.15s, transform 0.15s;
+    }
+    .show-arrow:hover, .lb-arrow:hover, .lb-close:hover { background: var(--indigo-50); transform: scale(1.06); }
+    .show-arrow:focus-visible, .lb-arrow:focus-visible, .lb-close:focus-visible { outline: 3px solid var(--indigo-500); outline-offset: 2px; }
+    .show-prev { position: absolute; left: 0; }
+    .show-next { position: absolute; right: 0; }
+    .show-caption { margin-top: 0.5rem; min-height: 3.5rem; }
+    .show-caption strong, .lightbox figcaption strong { display: block; font-size: 1.0625rem; color: var(--gray-800); }
+    .show-caption span, .lightbox figcaption span { display: block; font-size: 0.875rem; color: var(--gray-500); }
+    .show-dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.75rem; }
+    .show-dots button {
+      width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0;
+      background: var(--gray-300); cursor: pointer; transition: background 0.2s, width 0.2s;
+    }
+    .show-dots button[aria-selected="true"] { background: var(--indigo-600); width: 26px; border-radius: 5px; }
+    .show-dots button:focus-visible { outline: 3px solid var(--indigo-500); outline-offset: 3px; }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+      gap: 1.5rem; background: rgba(3,7,18,0.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      padding: 1.5rem; animation: lb-in 0.2s ease-out;
+    }
+    .lightbox[hidden] { display: none; }
+    @keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
+    .lightbox figure { text-align: center; max-height: 100%; display: flex; flex-direction: column; align-items: center; min-height: 0; }
+    .lightbox img {
+      display: block; max-height: calc(100vh - 8.5rem); max-width: calc(100vw - 9rem); width: auto; height: auto;
+      border-radius: 16px; box-shadow: 0 24px 64px rgba(0,0,0,0.6); background: #fff;
+    }
+    .lightbox figcaption { margin-top: 1rem; }
+    .lightbox figcaption strong { color: #fff; }
+    .lightbox figcaption span { color: var(--gray-400); }
+    .lb-close { position: absolute; top: 1rem; right: 1rem; }
+    .lb-arrow { flex: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .show-dots button, .lightbox { transition: none; animation: none; }
+    }
+
     /* ---- MOBILE ---- */
     @media (max-width: 640px) {
       .nav-links a:not(.nav-cta) { display: none; }
       .hero { padding: 8rem 1.5rem 4rem; }
       .features-grid { grid-template-columns: 1fr; }
+      .show-stage { height: 600px; }
+      .slide { width: 250px; }
+      .show-prev, .show-next { top: auto; bottom: -3.25rem; }
+      .show-prev { left: calc(50% - 110px); }
+      .show-next { right: calc(50% - 110px); }
+      .show-caption { margin-top: 3.5rem; }
+      .lb-arrow { position: absolute; bottom: 1rem; }
+      .lb-prev { left: 1rem; } .lb-next { right: 1rem; }
+      .lightbox img { max-width: calc(100vw - 2rem); max-height: calc(100vh - 9rem); }
       .provider-grid { grid-template-columns: 1fr 1fr; }
       .privacy-points { flex-direction: column; align-items: center; }
       .pricing-grid { grid-template-columns: 1fr; }
@@ -612,6 +689,14 @@
       .features-header h2, .feature-card h3 { color: #fff; }
       .features-header p, .feature-card p { color: var(--gray-400); }
       .feature-card { border-color: var(--gray-800); background: var(--gray-900); }
+      .screens h2 { color: #fff; }
+      .screens-lead, .show-caption span { color: var(--gray-400); }
+      .show-caption strong { color: var(--gray-100); }
+      .slide img { border-color: var(--gray-800); box-shadow: 0 20px 48px rgba(0,0,0,0.6); background: var(--gray-900); }
+      .show-arrow { background: var(--gray-900); border-color: var(--gray-700); color: var(--gray-200); }
+      .show-arrow:hover { background: var(--gray-800); }
+      .show-dots button { background: var(--gray-700); }
+      .show-dots button[aria-selected="true"] { background: var(--indigo-400); }
       .feature-card:hover { border-color: rgba(99,102,241,0.3); box-shadow: 0 4px 24px rgba(0,0,0,0.2); }
       .feature-icon.indigo { background: rgba(99,102,241,0.15); }
       .feature-icon.violet { background: rgba(139,92,246,0.15); }
@@ -712,6 +797,75 @@
       </div>
     </div>
   </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="screens" id="screenshots" aria-roledescription="carousel" aria-label="Screenshots">
+    <h2>See it in action</h2>
+    <p class="screens-lead">A compact popup (or side panel) that stays out of your way until you need it.</p>
+    <div class="show">
+      <button type="button" class="show-arrow show-prev" aria-label="Previous screenshot">&#8249;</button>
+      <div class="show-stage">
+      <button type="button" class="slide" data-title="See what needs attention" data-sub="One glance at your whole library, with a shortcut to fix each issue" aria-label="See what needs attention: open larger view">
+        <picture>
+          <source srcset="assets/screens/dashboard-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/screens/dashboard.webp" width="840" height="1520" loading="lazy" alt="Dashboard with bookmark counts, a Needs attention list and insights" draggable="false">
+        </picture>
+      </button>
+      <button type="button" class="slide" data-title="AI files every loose bookmark" data-sub="Review the suggested moves, then apply them in one click" aria-label="AI files every loose bookmark: open larger view">
+        <picture>
+          <source srcset="assets/screens/organize-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/screens/organize.webp" width="840" height="1520" loading="lazy" alt="Organize tab previewing AI-suggested folders for uncategorized bookmarks" draggable="false">
+        </picture>
+      </button>
+      <button type="button" class="slide" data-title="Find dead links" data-sub="Broken and redirected links, ready to clean up" aria-label="Find dead links: open larger view">
+        <picture>
+          <source srcset="assets/screens/health-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/screens/health.webp" width="840" height="1520" loading="lazy" alt="Health tab listing broken and redirected bookmark links" draggable="false">
+        </picture>
+      </button>
+      <button type="button" class="slide" data-title="Merge duplicates" data-sub="Exact, near and same-title matches, keeping the newest" aria-label="Merge duplicates: open larger view">
+        <picture>
+          <source srcset="assets/screens/duplicates-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/screens/duplicates.webp" width="840" height="1520" loading="lazy" alt="Duplicates tab showing groups of duplicate bookmarks" draggable="false">
+        </picture>
+      </button>
+      <button type="button" class="slide" data-title="Add notes" data-sub="One-line descriptions so you remember why you saved it" aria-label="Add notes: open larger view">
+        <picture>
+          <source srcset="assets/screens/notes-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/screens/notes.webp" width="840" height="1520" loading="lazy" alt="Notes tab with an AI-generated description under each bookmark" draggable="false">
+        </picture>
+      </button>
+      <button type="button" class="slide" data-title="Tag everything" data-sub="Consistent, reusable tags across your whole library" aria-label="Tag everything: open larger view">
+        <picture>
+          <source srcset="assets/screens/tags-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/screens/tags.webp" width="840" height="1520" loading="lazy" alt="Tags tab showing AI-generated tags" draggable="false">
+        </picture>
+      </button>
+      <button type="button" class="slide" data-title="Search instantly" data-sub="Find any bookmark by title or URL" aria-label="Search instantly: open larger view">
+        <picture>
+          <source srcset="assets/screens/search-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="assets/screens/search.webp" width="840" height="1520" loading="lazy" alt="Search overlay filtering bookmarks as you type" draggable="false">
+        </picture>
+      </button>
+      </div>
+      <button type="button" class="show-arrow show-next" aria-label="Next screenshot">&#8250;</button>
+    </div>
+    <div class="show-caption" aria-live="polite"><strong></strong><span></span></div>
+    <div class="show-dots" role="tablist" aria-label="Choose a screenshot"></div>
+  </section>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button type="button" class="lb-close" aria-label="Close">&times;</button>
+    <button type="button" class="lb-arrow lb-prev" aria-label="Previous screenshot">&#8249;</button>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)">
+        <img alt="">
+      </picture>
+      <figcaption><strong></strong><span></span></figcaption>
+    </figure>
+    <button type="button" class="lb-arrow lb-next" aria-label="Next screenshot">&#8250;</button>
+  </div>
 
   <!-- FEATURES -->
   <section class="features" id="features">
@@ -937,5 +1091,123 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var section = document.getElementById("screenshots");
+      var slides = Array.prototype.slice.call(section.querySelectorAll(".slide"));
+      var n = slides.length, cur = 0, timer = null;
+      var captionTitle = section.querySelector(".show-caption strong");
+      var captionSub = section.querySelector(".show-caption span");
+      var dotsBox = section.querySelector(".show-dots");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var dots = slides.map(function (s, i) {
+        var d = document.createElement("button");
+        d.type = "button"; d.setAttribute("role", "tab");
+        d.setAttribute("aria-label", "Screenshot " + (i + 1) + " of " + n + ": " + s.dataset.title);
+        d.addEventListener("click", function () { go(i); restart(); });
+        dotsBox.appendChild(d);
+        return d;
+      });
+
+      function offset(i) {
+        var o = i - cur;
+        if (o > n / 2) o -= n;
+        if (o < -n / 2) o += n;
+        return o;
+      }
+      function render() {
+        slides.forEach(function (s, i) {
+          var o = offset(i), a = Math.abs(o);
+          s.style.setProperty("--o", o);
+          s.style.setProperty("--abs", a);
+          s.dataset.active = String(o === 0);
+          s.dataset.hidden = String(a > 2);
+          s.tabIndex = o === 0 ? 0 : -1;
+          s.setAttribute("aria-hidden", a > 2 ? "true" : "false");
+        });
+        dots.forEach(function (d, i) { d.setAttribute("aria-selected", String(i === cur)); });
+        captionTitle.textContent = slides[cur].dataset.title;
+        captionSub.textContent = slides[cur].dataset.sub;
+      }
+      function go(i) { cur = (i + n) % n; render(); }
+      function restart() {
+        clearInterval(timer);
+        if (!reduce && !paused) timer = setInterval(function () { go(cur + 1); }, 5000);
+      }
+      var paused = false;
+      ["mouseenter", "focusin"].forEach(function (e) { section.addEventListener(e, function () { paused = true; clearInterval(timer); }); });
+      ["mouseleave", "focusout"].forEach(function (e) { section.addEventListener(e, function () { paused = false; restart(); }); });
+
+      section.querySelector(".show-prev").addEventListener("click", function () { go(cur - 1); restart(); });
+      section.querySelector(".show-next").addEventListener("click", function () { go(cur + 1); restart(); });
+      slides.forEach(function (s, i) {
+        s.addEventListener("click", function () { if (i === cur) openBox(i); else { go(i); restart(); } });
+      });
+      section.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { go(cur - 1); restart(); }
+        else if (e.key === "ArrowRight") { go(cur + 1); restart(); }
+      });
+
+      // Swipe on touch screens
+      var stage = section.querySelector(".show-stage"), x0 = null;
+      stage.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener("touchend", function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); restart(); }
+      });
+
+      // Lightbox
+      var box = document.getElementById("lightbox");
+      var boxImg = box.querySelector("img"), boxSrc = box.querySelector("source");
+      var boxTitle = box.querySelector("strong"), boxSub = box.querySelector("figcaption span");
+      var lastFocus = null;
+      function showInBox() {
+        var img = slides[cur].querySelector("img"), src = slides[cur].querySelector("source");
+        boxImg.src = img.getAttribute("src"); boxImg.alt = img.alt;
+        boxSrc.srcset = src.getAttribute("srcset");
+        boxTitle.textContent = slides[cur].dataset.title;
+        boxSub.textContent = slides[cur].dataset.sub;
+      }
+      function openBox(i) {
+        cur = i; render(); showInBox();
+        lastFocus = document.activeElement;
+        box.hidden = false; document.body.style.overflow = "hidden";
+        box.querySelector(".lb-close").focus();
+        clearInterval(timer);
+      }
+      function closeBox() {
+        box.hidden = true; document.body.style.overflow = "";
+        if (lastFocus) lastFocus.focus();
+        restart();
+      }
+      function step(d) { go(cur + d); showInBox(); }
+      box.querySelector(".lb-close").addEventListener("click", closeBox);
+      box.querySelector(".lb-prev").addEventListener("click", function () { step(-1); });
+      box.querySelector(".lb-next").addEventListener("click", function () { step(1); });
+      box.addEventListener("click", function (e) { if (e.target === box) closeBox(); });
+      document.addEventListener("keydown", function (e) {
+        if (box.hidden) return;
+        if (e.key === "Escape") closeBox();
+        else if (e.key === "ArrowLeft") step(-1);
+        else if (e.key === "ArrowRight") step(1);
+        else if (e.key === "Tab") {
+          var f = box.querySelectorAll("button"); // keep focus inside the dialog
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+      var bx = null;
+      box.addEventListener("touchstart", function (e) { bx = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener("touchend", function (e) {
+        if (bx === null) return;
+        var dx = e.changedTouches[0].clientX - bx; bx = null;
+        if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+      });
+
+      render(); restart();
+    })();
+  </script>
 </body>
 </html>
